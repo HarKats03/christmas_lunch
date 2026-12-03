@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#190408" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Christmas Lunch • Επίσημη VIP Πρόσκληση</title>
+
+    <!-- Google Fonts με πλήρη υποστήριξη Ελληνικών -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- EmailJS SDK v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <style>
+        :root {
+            /* Translucent Smoked Crystal Card so the Christmas Tree & Lights shine through */
+            --bg-card: rgba(22, 5, 9, 0.42);
+            --gold: #d4af37;
+            --gold-light: #f6e29c;
+            --gold-dark: #9c791c;
+            --ivory: #faf3e6;
+            --ivory-muted: #e6d8be;
+            --danger: #ff7b7b;
+
+            /* Smooth Linear Music Energy Palette */
+            --energy-accent: #f6e29c;
+            --energy-secondary: #d4af37;
+            --energy-glow: rgba(212, 175, 55, 0.28);
+            --energy-bg: rgba(34, 9, 14, 0.78);
+
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100dvh;
+            background-color: #150307;
+            color: var(--ivory);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.55;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =====================================================================
+           SMOOTH LINEAR CROSSFADE BACKGROUND: DEEP BURGUNDY & FESTIVE DARK OLIVE
+           ===================================================================== */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Base Rich Burgundy Layer */
+        .bg-burgundy {
+            background: radial-gradient(circle at 50% 18%, #4d0e1c 0%, #2b060f 48%, #140206 100%);
+        }
+
+        /* Smoothly Crossfading Dark Olive Layer */
+        .bg-olive {
+            background: radial-gradient(circle at 50% 20%, #2d3e1e 0%, #1a2511 48%, #0b1107 100%);
+            opacity: 0;
+            transition: opacity 4.5s linear;
+        }
+
+        /* Ambient Glow */
+        .ambient-glow {
+            position: fixed;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(680px, 130vw);
+            height: 440px;
+            background: radial-gradient(circle, var(--energy-glow) 0%, rgba(212, 175, 55, 0) 70%);
+            pointer-events: none;
+            z-index: 1;
+            transition: background 1.8s linear;
+        }
+
+        /* =====================================================================
+           AMBIENT CHRISTMAS TREE WITH STATIONARY BLINKING FAIRY LIGHTS
+           ===================================================================== */
+        .tree-backdrop {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            padding-top: 18px;
+        }
+
+        .christmas-tree-svg {
+            width: min(640px, 114vw);
+            height: auto;
+            max-height: 92dvh;
+            opacity: 0.96;
+            filter: drop-shadow(0 0 32px rgba(212, 175, 55, 0.24));
+        }
+
+        .tree-star {
+            animation: starPulse 2.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes starPulse {
+            0% { opacity: 0.55; }
+            100% { opacity: 1; }
+        }
+
+        .fairy-light {
+            animation: lightBlink var(--dur, 2.2s) ease-in-out infinite alternate;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes lightBlink {
+            0%, 22% {
+                opacity: 0.12;
+            }
+            58%, 100% {
+                opacity: 1;
+            }
+        }
+
+        /* Multi-layer Snow Canvases */
+        #snowCanvasBack {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #snowCanvasFront {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        /* Mobile-First Top Audio Control Dock (Smooth Linear Color Transitions) */
+        .audio-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            width: 100%;
+            padding: calc(10px + var(--safe-top)) 12px 6px;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .audio-bar {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background: var(--energy-bg);
+            border: 1px solid var(--energy-accent);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 6px 10px;
+            border-radius: 999px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), 0 0 18px var(--energy-glow);
+            transition:
+                    background-color 1.8s linear,
+                    border-color 1.8s linear,
+                    box-shadow 1.8s linear;
+        }
+
+        .audio-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--energy-accent);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            padding: 7px 12px;
+            border-radius: 999px;
+            min-height: 36px;
+            transition:
+                    background-color 0.25s ease,
+                    transform 0.14s ease,
+                    color 1.8s linear;
+            white-space: nowrap;
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        .melody-btn {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+        }
+
+        .melody-label-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .equalizer {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .equalizer span {
+            width: 3px;
+            height: 4px;
+            background: linear-gradient(to top, var(--energy-secondary), var(--energy-accent));
+            border-radius: 2px;
+            transition: height 0.2s ease, background 1.8s linear;
+        }
+
+        .equalizer.playing span:nth-child(1) { animation: eq 0.65s infinite ease-in-out; }
+        .equalizer.playing span:nth-child(2) { animation: eq 0.48s infinite ease-in-out 0.12s; }
+        .equalizer.playing span:nth-child(3) { animation: eq 0.74s infinite ease-in-out 0.24s; }
+        .equalizer.playing span:nth-child(4) { animation: eq 0.56s infinite ease-in-out 0.08s; }
+
+        @keyframes eq {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+
+        /* Main Container */
+        .app-shell {
+            position: relative;
+            z-index: 5;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 14px calc(28px + var(--safe-bottom));
+        }
+
+        /* Translucent Smoked-Crystal Luxury Card Frame */
+        .luxury-card {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.58);
+            border-radius: 24px;
+            padding: 32px 20px 28px;
+            box-shadow:
+                    0 24px 60px rgba(0, 0, 0, 0.58),
+                    inset 0 0 0 1px rgba(245, 223, 150, 0.16),
+                    inset 0 0 40px rgba(212, 175, 55, 0.08);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            text-align: center;
+            overflow: hidden;
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (min-width: 420px) {
+            .luxury-card {
+                padding: 38px 28px 34px;
+            }
+        }
+
+        .luxury-card::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+
+        /* Corner SVG Filigree */
+        .corner-ornament {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            color: var(--gold);
+            opacity: 0.82;
+            pointer-events: none;
+        }
+        .corner-tl { top: 10px; left: 10px; }
+        .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+        .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+        .corner-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+        .hidden-stage {
+            display: none !important;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Typography & Badges with Subtle Contrast Shadow */
+        .eyebrow {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+            margin-bottom: 8px;
+        }
+
+        .main-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.15rem, 8.5vw, 3.1rem);
+            font-weight: 600;
+            line-height: 1.08;
+            background: linear-gradient(135deg, #fff6d6 0%, var(--gold-light) 45%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.8));
+            margin-bottom: 6px;
+        }
+
+        .subtitle-italic {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--ivory-muted);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            margin-bottom: 18px;
+        }
+
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 14px auto 20px;
+            width: 75%;
+        }
+
+        .gold-divider::before,
+        .gold-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.85), transparent);
+        }
+
+        .gold-diamond {
+            width: 7px;
+            height: 7px;
+            background: var(--gold);
+            transform: rotate(45deg);
+        }
+
+        /* Form Controls (16px font-size prevents iOS Safari auto-zoom) */
+        .input-group {
+            position: relative;
+            z-index: 2;
+            margin: 0 auto 18px;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 12.5px;
+            color: var(--ivory);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .luxury-input {
+            width: 100%;
+            min-height: 52px;
+            padding: 13px 16px;
+            font-size: 16px;
+            font-family: var(--font-sans);
+            color: var(--ivory);
+            background: rgba(14, 3, 5, 0.52);
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            border-radius: 14px;
+            text-align: center;
+            outline: none;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .luxury-input::placeholder {
+            color: rgba(235, 222, 198, 0.65);
+        }
+
+        .luxury-input:focus {
+            border-color: var(--gold-light);
+            background: rgba(14, 3, 5, 0.72);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 12.5px;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+            margin-top: 6px;
+            min-height: 18px;
+        }
+
+        /* Wax Seal Button */
+        .wax-seal-wrap {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .wax-seal-btn {
+            position: relative;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: radial-gradient(circle at 32% 30%, #c41e2e 0%, #800d18 62%, #4a050c 100%);
+            box-shadow:
+                    0 12px 28px rgba(0, 0, 0, 0.65),
+                    inset 0 2px 5px rgba(255, 190, 190, 0.35),
+                    inset 0 -4px 8px rgba(25, 0, 4, 0.8),
+                    0 0 0 4px rgba(212, 175, 55, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+        }
+
+        .wax-seal-btn::after {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(245, 223, 150, 0.65);
+        }
+
+        .wax-seal-btn:active {
+            transform: scale(0.92);
+        }
+
+        .wax-seal-btn.breaking {
+            animation: sealBreak 0.6s forwards ease-in-out;
+        }
+
+        @keyframes sealBreak {
+            0% { transform: scale(1); filter: brightness(1); }
+            40% { transform: scale(1.18) rotate(-8deg); filter: brightness(1.5); }
+            100% { transform: scale(0.18) rotate(14deg); opacity: 0; }
+        }
+
+        .seal-hint {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Stage 2: Invitation Content */
+        .vip-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.58);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+            margin-bottom: 12px;
+        }
+
+        .guest-greeting {
+            font-family: var(--font-serif);
+            font-size: clamp(1.7rem, 6.8vw, 2.35rem);
+            font-weight: 600;
+            color: #fff9ec;
+            line-height: 1.18;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+            margin-bottom: 10px;
+        }
+
+        .invitation-body {
+            font-size: 14px;
+            color: var(--ivory);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+            max-width: 400px;
+            margin: 0 auto 18px;
+        }
+
+        .invitation-body strong {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* Translucent Event Details Grid */
+        .details-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(14, 3, 5, 0.44);
+            border: 1px solid rgba(212, 175, 55, 0.36);
+            border-radius: 14px;
+            padding: 11px 14px;
+        }
+
+        .detail-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.18);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-light);
+            flex-shrink: 0;
+        }
+
+        .detail-label {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ivory);
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .map-link {
+            color: var(--gold-light);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        /* Translucent Countdown */
+        .countdown-box {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .cd-unit {
+            background: rgba(14, 3, 5, 0.46);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            border-radius: 12px;
+            padding: 9px 4px;
+        }
+
+        .cd-num {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            line-height: 1.1;
+        }
+
+        .cd-lbl {
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ivory-muted);
+            margin-top: 2px;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 54px;
+            padding: 14px 20px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #1a0407;
+            background: linear-gradient(135deg, #f8e4a0 0%, var(--gold) 55%, #b88e22 100%);
+            box-shadow: 0 10px 26px rgba(212, 175, 55, 0.38);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.48);
+            background: rgba(20, 4, 7, 0.55);
+            color: var(--gold-light);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.96);
+            background: rgba(212, 175, 55, 0.18);
+        }
+
+        /* Stage 3: VIP Confirmed Pass */
+        .vip-confirmed-banner {
+            background: linear-gradient(135deg, rgba(45, 62, 30, 0.52), rgba(212, 175, 55, 0.22));
+            border: 1px solid rgba(212, 175, 55, 0.58);
+            border-radius: 16px;
+            padding: 13px 14px;
+            margin-bottom: 16px;
+        }
+
+        .vip-wow-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.45rem, 6vw, 1.7rem);
+            font-weight: 700;
+            color: var(--gold-light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+            line-height: 1.15;
+        }
+
+        .vip-wow-sub {
+            font-size: 12.5px;
+            color: var(--ivory);
+            margin-top: 4px;
+        }
+
+        .vip-ticket {
+            position: relative;
+            background: linear-gradient(160deg, rgba(29, 5, 9, 0.62) 0%, rgba(16, 2, 4, 0.68) 100%);
+            border: 1.5px solid var(--gold);
+            border-radius: 18px;
+            padding: 20px 16px;
+            margin-bottom: 16px;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .vip-stamp {
+            position: absolute;
+            top: 12px;
+            right: 10px;
+            border: 1.5px solid rgba(212, 175, 55, 0.85);
+            color: var(--gold-light);
+            font-size: 8.5px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: 7px;
+            transform: rotate(7deg);
+            background: rgba(212, 175, 55, 0.14);
+            animation: stampDrop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes stampDrop {
+            0% { transform: scale(2.1) rotate(16deg); opacity: 0; }
+            100% { transform: scale(1) rotate(7deg); opacity: 1; }
+        }
+
+        .ticket-guest-name {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            margin: 4px 0 2px;
+            padding-right: 92px;
+            word-break: break-word;
+        }
+
+        .ticket-role {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .ticket-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.42);
+            padding-top: 12px;
+            font-size: 12px;
+        }
+
+        .ticket-meta span {
+            display: block;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ivory-muted);
+        }
+
+        .ticket-meta strong {
+            color: var(--ivory);
+            font-weight: 600;
+        }
+
+        .email-sent-note {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            font-size: 11.5px;
+            color: #a7f3d0;
+            word-break: break-word;
+        }
+
+        .actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .actions-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        /* Bottom-Sheet / Center Modal for Email RSVP */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(8, 1, 3, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        @media (min-width: 540px) {
+            .modal-backdrop {
+                align-items: center;
+            }
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-sheet {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            background: linear-gradient(180deg, rgba(43, 8, 14, 0.88) 0%, rgba(23, 3, 6, 0.92) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 24px;
+            padding: 28px 20px calc(24px + var(--safe-bottom));
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+            transform: translateY(28px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.open .modal-sheet {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: var(--ivory-muted);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: calc(20px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 80;
+            background: rgba(20, 4, 7, 0.94);
+            border: 1px solid var(--gold);
+            color: var(--ivory);
+            padding: 11px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            max-width: 92vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .reset-link {
+            margin-top: 16px;
+            background: none;
+            border: none;
+            color: rgba(235, 222, 198, 0.72);
+            font-size: 12px;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 6px;
+        }
+    </style>
+</head>
+<body>
+<!-- Smooth Linear Crossfade Background Layers (Burgundy <-> Dark Olive) -->
+<div class="bg-layer bg-burgundy"></div>
+<div class="bg-layer bg-olive" id="bgOliveLayer"></div>
+<div class="ambient-glow" id="ambientGlow"></div>
+
+<!-- Ambient Christmas Tree Silhouette with Stationary Blinking Fairy Lights -->
+<div class="tree-backdrop" aria-hidden="true">
+    <svg class="christmas-tree-svg" viewBox="0 0 400 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="treeBodyGrad" x1="200" y1="60" x2="200" y2="490" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3c5826" stop-opacity="0.88" />
+                <stop offset="55%" stop-color="#243716" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#131f0b" stop-opacity="0.72" />
+            </linearGradient>
+            <filter id="warmLightGlow" x="-70%" y="-70%" width="240%" height="240%">
+                <feGaussianBlur stdDeviation="5.5" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+        </defs>
+
+        <!-- Trunk -->
+        <rect x="180" y="462" width="40" height="46" rx="6" fill="#361c0f" stroke="rgba(246,226,156,0.5)" stroke-width="1.5" />
+
+        <!-- Layered Festive Evergreen Tiers -->
+        <path d="M200 64 L126 184 Q162 175 200 184 Q238 175 274 184 Z" fill="url(#treeBodyGrad)" stroke="rgba(246,226,156,0.52)" stroke-width="1.6" />
+        <path d="M200 130 L94 278 Q147 265 200 278 Q253 265 306 278 Z" fill="url(#treeBodyGrad)" stroke="rgba(246,226,156,0.5)" stroke-width="1.6" />
+        <path d="M200 210 L62 376 Q131 359 200 376 Q269 359 338 376 Z" fill="url(#treeBodyGrad)" stroke="rgba(246,226,156,0.48)" stroke-width="1.6" />
+        <path d="M200 294 L36 470 Q118 450 200 470 Q282 450 364 470 Z" fill="url(#treeBodyGrad)" stroke="rgba(246,226,156,0.45)" stroke-width="1.6" />
+
+        <!-- Delicate Gold Garland Swags -->
+        <path d="M144 164 Q200 194 256 164" stroke="rgba(246,226,156,0.45)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" />
+        <path d="M110 254 Q200 294 290 254" stroke="rgba(246,226,156,0.42)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" />
+        <path d="M80 350 Q200 400 320 350" stroke="rgba(246,226,156,0.4)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" />
+        <path d="M54 442 Q200 496 346 442" stroke="rgba(246,226,156,0.38)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" />
+
+        <!-- Top Bethlehem Star -->
+        <g class="tree-star" filter="url(#warmLightGlow)">
+            <path d="M200 16 L206 37 L227 44 L206 51 L200 72 L194 51 L173 44 L194 37 Z" fill="#f6e29c" />
+            <circle cx="200" cy="44" r="6" fill="#ffffff" />
+        </g>
+
+        <!-- Stationary Blinking Fairy Lights on the Tree -->
+        <g filter="url(#warmLightGlow)">
+            <circle class="fairy-light" cx="182" cy="112" r="5.2" fill="#ffe082" style="--dur:1.9s; --delay:0.1s;" />
+            <circle class="fairy-light" cx="220" cy="128" r="4.8" fill="#ff8a80" style="--dur:2.4s; --delay:0.8s;" />
+            <circle class="fairy-light" cx="158" cy="154" r="5.5" fill="#fff59d" style="--dur:2.1s; --delay:1.4s;" />
+            <circle class="fairy-light" cx="202" cy="166" r="5.0" fill="#a5d6a7" style="--dur:2.6s; --delay:0.4s;" />
+            <circle class="fairy-light" cx="242" cy="158" r="5.4" fill="#ffe082" style="--dur:2.0s; --delay:1.9s;" />
+
+            <circle class="fairy-light" cx="140" cy="212" r="5.6" fill="#ff8a80" style="--dur:2.3s; --delay:0.5s;" />
+            <circle class="fairy-light" cx="182" cy="226" r="5.2" fill="#fff59d" style="--dur:1.8s; --delay:1.1s;" />
+            <circle class="fairy-light" cx="224" cy="218" r="5.8" fill="#ffe082" style="--dur:2.7s; --delay:1.7s;" />
+            <circle class="fairy-light" cx="262" cy="236" r="5.1" fill="#a5d6a7" style="--dur:2.1s; --delay:0.2s;" />
+            <circle class="fairy-light" cx="116" cy="256" r="5.5" fill="#ffe082" style="--dur:2.5s; --delay:1.5s;" />
+            <circle class="fairy-light" cx="198" cy="264" r="5.3" fill="#ff8a80" style="--dur:2.0s; --delay:0.9s;" />
+            <circle class="fairy-light" cx="280" cy="260" r="5.5" fill="#fff59d" style="--dur:2.6s; --delay:2.1s;" />
+
+            <circle class="fairy-light" cx="106" cy="316" r="5.8" fill="#fff59d" style="--dur:2.2s; --delay:0.3s;" />
+            <circle class="fairy-light" cx="154" cy="328" r="5.4" fill="#a5d6a7" style="--dur:2.8s; --delay:1.2s;" />
+            <circle class="fairy-light" cx="204" cy="318" r="6.0" fill="#ffe082" style="--dur:1.9s; --delay:1.8s;" />
+            <circle class="fairy-light" cx="250" cy="332" r="5.3" fill="#ff8a80" style="--dur:2.4s; --delay:0.7s;" />
+            <circle class="fairy-light" cx="298" cy="322" r="5.7" fill="#ffe082" style="--dur:2.1s; --delay:1.4s;" />
+            <circle class="fairy-light" cx="84" cy="358" r="5.5" fill="#ff8a80" style="--dur:2.3s; --delay:2.0s;" />
+            <circle class="fairy-light" cx="176" cy="362" r="5.6" fill="#ffe082" style="--dur:1.9s; --delay:0.6s;" />
+            <circle class="fairy-light" cx="316" cy="358" r="5.5" fill="#a5d6a7" style="--dur:2.6s; --delay:1.1s;" />
+
+            <circle class="fairy-light" cx="76" cy="414" r="6.0" fill="#ffe082" style="--dur:2.2s; --delay:0.4s;" />
+            <circle class="fairy-light" cx="132" cy="426" r="5.6" fill="#ff8a80" style="--dur:2.5s; --delay:1.6s;" />
+            <circle class="fairy-light" cx="192" cy="418" r="6.2" fill="#fff59d" style="--dur:2.0s; --delay:0.9s;" />
+            <circle class="fairy-light" cx="250" cy="430" r="5.6" fill="#a5d6a7" style="--dur:2.4s; --delay:1.9s;" />
+            <circle class="fairy-light" cx="310" cy="416" r="6.0" fill="#ffe082" style="--dur:1.9s; --delay:1.3s;" />
+            <circle class="fairy-light" cx="340" cy="448" r="5.5" fill="#ff8a80" style="--dur:2.7s; --delay:0.2s;" />
+        </g>
+    </svg>
+</div>
+
+<!-- Multi-Layer Snowfall Canvases -->
+<canvas id="snowCanvasBack"></canvas>
+<canvas id="snowCanvasFront"></canvas>
+
+<!-- Mobile-First Top Christmas Music Bar -->
+<header class="audio-header">
+    <div class="audio-bar" id="audioBar" aria-label="Έλεγχος Χριστουγεννιάτικης Μουσικής">
+        <button type="button" class="audio-btn" id="audioToggleBtn">
+        <span class="equalizer" id="equalizerBars">
+          <span></span><span></span><span></span><span></span>
+        </span>
+            <span id="audioStatusText">Μουσική</span>
+        </button>
+
+        <button type="button" class="audio-btn melody-btn" id="melodySwitchBtn" title="Αλλαγή μελωδίας">
+            <span>♪</span>
+            <span class="melody-label-text" id="melodyName">Άγια Νύχτα</span>
+            <span>↻</span>
+        </button>
+    </div>
+</header>
+
+<main class="app-shell">
+    <!-- STAGE 1: WAX SEAL ENVELOPE GATE -->
+    <section class="luxury-card fade-in-up" id="stageEnvelope">
+        <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none">
+            <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 52V20C12 15.5817 15.5817 12 20 12H52" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none">
+            <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 52V20C12 15.5817 15.5817 12 20 12H52" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none">
+            <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 52V20C12 15.5817 15.5817 12 20 12H52" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none">
+            <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 52V20C12 15.5817 15.5817 12 20 12H52" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+
+        <p class="eyebrow">Προσωπική Πρόσκληση</p>
+        <h1 class="main-title">Christmas Lunch</h1>
+        <p class="subtitle-italic">Δελφών 104 • Θεσσαλονίκη</p>
+
+        <div class="gold-divider"><span class="gold-diamond"></span></div>
+
+        <div class="input-group">
+            <label for="guestNameInput" class="input-label">Συμπλήρωσε το όνομά σου για να ανοίξεις την πρόσκληση</label>
+            <input
+                    type="text"
+                    id="guestNameInput"
+                    class="luxury-input"
+                    placeholder="Το όνομά σου"
+                    autocomplete="name"
+                    maxlength="40"
+            />
+            <p class="error-msg" id="nameError"></p>
+        </div>
+
+        <div class="wax-seal-wrap">
+            <button type="button" class="wax-seal-btn" id="openSealBtn" aria-label="Άνοιγμα Πρόσκλησης">
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 6L27.8 17.6L40 17.6L30.1 24.8L33.9 36.4L24 29.2L14.1 36.4L17.9 24.8L8 17.6L20.2 17.6L24 6Z" stroke="#f5df96" stroke-width="2" fill="rgba(245,223,150,0.2)"/>
+                </svg>
+            </button>
+            <span class="seal-hint">Πάτησε τη σφραγίδα</span>
+        </div>
+    </section>
+
+    <!-- STAGE 2: PERSONALIZED INVITATION -->
+    <section class="luxury-card hidden-stage" id="stageInvitation">
+        <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none"><path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none"><path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none"><path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none"><path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/></svg>
+
+        <div class="vip-pill" id="vipRoleBadge">★ Επίσημος VIP Καλεσμένος</div>
+        <h2 class="guest-greeting" id="personalizedGreeting">Σε περιμένω!</h2>
+        <p class="invitation-body">
+            Με ιδιαίτερη χαρά σε προσκαλώ στο σπίτι μου για ένα γιορτινό <strong>Christmas Lunch</strong> γεμάτο ζεστασιά, μουσική και χριστουγεννιάτικη ατμόσφαιρα.
+        </p>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="detail-label">Ημέρα & Ώρα</div>
+                    <div class="detail-value">Κυριακή • 4:00 μ.μ. (16:00)</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="detail-label">Τοποθεσία</div>
+                    <div class="detail-value">Δελφών 104, Θεσσαλονίκη</div>
+                    <a href="https://maps.google.com/?q=Δελφών+104,+Θεσσαλονίκη" target="_blank" rel="noopener" class="map-link">Άνοιγμα στους Χάρτες →</a>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2l2.4 7.2h7.6l-6 4.6 2.3 7.2-6.3-4.6-6.3 4.6 2.3-7.2-6-4.6h7.6z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="detail-label">Dress Code</div>
+                    <div class="detail-value">Christmas Formal</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="countdown-box" aria-label="Αντίστροφη μέτρηση">
+            <div class="cd-unit"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Ημέρες</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Ώρες</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Λεπτά</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Δευτ.</div></div>
+        </div>
+
+        <button type="button" class="btn-primary" id="openRsvpModalBtn">
+            <span>✨ Θα είμαι εκεί</span>
+        </button>
+    </section>
+
+    <!-- STAGE 3: CONFIRMED VIP PASS -->
+    <section class="luxury-card hidden-stage" id="stageConfirmed">
+        <div class="vip-confirmed-banner">
+            <div class="vip-wow-title">ΟΥΑΟΥ! ΕΠΙΒΕΒΑΙΩΘΗΚΕΣ</div>
+            <div class="vip-wow-sub">Είσαι επίσημα στη λίστα VIP του Christmas Lunch</div>
+        </div>
+
+        <div class="vip-ticket">
+            <div class="vip-stamp">VIP ΣΗΜΑ ΕΙΣΟΔΟΥ<br/>ΕΠΙΒΕΒΑΙΩΜΕΝΟ</div>
+            <div class="eyebrow" style="margin-bottom:2px;">Christmas Lunch • 2026</div>
+            <div class="ticket-guest-name" id="ticketGuestName">Όνομα Καλεσμένου</div>
+            <div class="ticket-role" id="ticketGuestRole">Επίσημος VIP Καλεσμένος</div>
+
+            <div class="ticket-meta">
+                <div>
+                    <span>Ημέρα & Ώρα</span>
+                    <strong>Κυριακή, 16:00</strong>
+                </div>
+                <div>
+                    <span>Κωδικός VIP</span>
+                    <strong id="ticketVipCode">VIP-XMAS-2026</strong>
+                </div>
+                <div>
+                    <span>Τοποθεσία</span>
+                    <strong>Δελφών 104, Θεσ/νίκη</strong>
+                </div>
+                <div>
+                    <span>Dress Code</span>
+                    <strong>Christmas Formal</strong>
+                </div>
+            </div>
+
+            <div class="email-sent-note" id="emailSentNote">
+                ✓ Η VIP πρόσκληση στάλθηκε στο email σου
+            </div>
+        </div>
+
+        <div class="actions-stack">
+            <button type="button" class="btn-primary" id="downloadVipPngBtn">
+                <span>📥 Λήψη VIP Πρόσκλησης (PNG)</span>
+            </button>
+
+            <div class="actions-row">
+                <button type="button" class="btn-secondary" id="downloadIcsBtn">
+                    <span>📅 Ημερολόγιο</span>
+                </button>
+                <button type="button" class="btn-secondary" id="shareInviteBtn">
+                    <span>🔗 Κοινοποίηση</span>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="reset-link" id="resetPassBtn">Αλλαγή ονόματος / Νέα επιβεβαίωση</button>
+    </section>
+</main>
+
+<!-- EMAIL RSVP MODAL -->
+<div class="modal-backdrop" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Κλείσιμο">×</button>
+        <p class="eyebrow">VIP Επιβεβαίωση</p>
+        <h3 class="main-title" id="modalTitle" style="font-size:1.95rem;">Είσαι έτοιμος/η;</h3>
+        <p class="invitation-body" style="margin-bottom:16px;">
+            Συμπλήρωσε το email σου για να σου σταλεί αμέσως η επίσημη <strong>VIP πρόσκληση</strong> με όλες τις λεπτομέρειες.
+        </p>
+
+        <form id="rsvpForm" novalidate>
+            <div class="input-group" style="margin-bottom:14px;">
+                <input
+                        type="email"
+                        id="guestEmailInput"
+                        class="luxury-input"
+                        placeholder="to.email.sou@example.com"
+                        autocomplete="email"
+                        required
+                />
+                <p class="error-msg" id="emailError"></p>
+            </div>
+
+            <button type="submit" class="btn-primary" id="confirmEmailSubmitBtn">
+                <span>🥂 Επιβεβαίωση & Αποστολή VIP</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toastMsg"></div>
+
+<script>
+    /**
+     * =========================================================================
+     * ΡΥΘΜΙΣΕΙΣ ΕΦΑΡΜΟΓΗΣ (APP_CONFIG) - ΕΤΟΙΜΟ ΜΕ ΤΑ ΔΙΚΑ ΣΟΥ KEYS
+     * =========================================================================
+     */
+    const APP_CONFIG = {
+        eventTitle: "Christmas Lunch",
+        eventAddress: "Δελφών 104, Θεσσαλονίκη",
+        eventTimeText: "Κυριακή, 16:00",
+        dressCode: "Christmas Formal",
+        eventDateISO: "AUTO_NEXT_SUNDAY",
+
+        emailjsPublicKey: "11e2ZubfWV016xlQ5",
+        emailjsServiceId: "service_a4oe11j",
+        emailjsTemplateId: "template_9tqrui2"
+    };
+
+    if (window.emailjs && APP_CONFIG.emailjsPublicKey) {
+        emailjs.init({ publicKey: APP_CONFIG.emailjsPublicKey });
+    }
+
+    /**
+     * =========================================================================
+     * SMOOTH LINEAR CROSSFADE: ΒΟΥΡΓΟΥΝΔΙ <-> ΣΚΟΥΡΟ ΛΑΔΙ
+     * =========================================================================
+     */
+    const bgOliveLayer = document.getElementById("bgOliveLayer");
+    let olivePhase = 0;
+    const oliveOpacities = [0, 0.55, 0.92, 0.45];
+
+    setInterval(() => {
+        olivePhase = (olivePhase + 1) % oliveOpacities.length;
+        bgOliveLayer.style.opacity = String(oliveOpacities[olivePhase]);
+    }, 5200);
+
+    /**
+     * =========================================================================
+     * ΕΛΛΗΝΙΚΗ ΚΛΗΤΙΚΗ: ΑΦΑΙΡΕΣΗ ΤΟΥ ΤΕΛΙΚΟΥ «Σ» ΣΤΑ ΑΡΣΕΝΙΚΑ ΟΝΟΜΑΤΑ
+     * =========================================================================
+     */
+    function analyzeGreekName(rawInput) {
+        const clean = rawInput.trim().replace(/\s+/g, " ");
+        const parts = clean.split(" ");
+        const firstRaw = parts[0];
+        const lower = firstRaw.toLocaleLowerCase("el-GR");
+
+        const knownFemaleExceptions = new Set([
+            "ηρώ", "κλειώ", "μυρτώ", "αργυρώ", "μαριώ", "βάσω", "τάσω", "φρόσω", "δέσπω"
+        ]);
+
+        const knownMaleExceptions = new Set([
+            "ηλίας", "λουκάς", "νικόλας", "κώστας", "θωμάς", "ανδρέας", "μηνάς",
+            "σταμάτης", "παναγιώτης", "γιάννης", "δημήτρης", "χάρης", "θανάσης",
+            "βασίλης", "αντώνης", "μιχάλης", "βαγγέλης", "λευτέρης", "μανώλης",
+            "στέλιος", "γρηγόρης", "φώτης", "σωτήρης", "τάκης", "σάκης", "μάκης",
+            "νίκος", "γιώργος", "πέτρος", "σπύρος", "χρήστος", "τάσος", "πάνος",
+            "μάνος", "θάνος", "σταύρος", "λάμπρος", "μάρκος", "αλέξανδρος",
+            "κωνσταντίνος", "στέφανος", "θεόδωρος", "φίλιππος", "άγγελος",
+            "παύλος", "μάριος", "αχιλλέας", "οδυσσέας", "ορφέας", "περικλής"
+        ]);
+
+        let isMale = false;
+        if (knownFemaleExceptions.has(lower)) {
+            isMale = false;
+        } else if (knownMaleExceptions.has(lower)) {
+            isMale = true;
+        } else if (
+            lower.endsWith("ος") ||
+            lower.endsWith("ης") ||
+            lower.endsWith("ας") ||
+            lower.endsWith("ους") ||
+            lower.endsWith("ων") ||
+            lower.endsWith("ς")
+        ) {
+            isMale = true;
+        }
+
+        let vocativeFirst = firstRaw;
+        if (isMale && (lower.endsWith("ς") || lower.endsWith("σ"))) {
+            vocativeFirst = firstRaw.slice(0, -1);
+        }
+
+        return {
+            fullName: clean,
+            firstName: firstRaw,
+            vocative: vocativeFirst,
+            isMale,
+            vipTitle: isMale ? "Επίσημος VIP Καλεσμένος" : "Επίσημη VIP Καλεσμένη"
+        };
+    }
+
+    /**
+     * =========================================================================
+     * WEB AUDIO ENGINE: 6 ΜΕΛΩΔΙΕΣ, SMOOTH ENERGY COLORS, ΧΩΡΙΣ CLICK ΣΤΗ ΜΟΥΣΙΚΗ
+     * =========================================================================
+     */
+    class ChristmasAudioEngine {
+        constructor() {
+            this.ctx = null;
+            this.isPlaying = false;
+            this.timer = null;
+            this.noteIndex = 0;
+            this.melodyIndex = 0;
+
+            this.melodies = [
+                {
+                    name: "Άγια Νύχτα",
+                    oliveBlend: 0.15,
+                    colors: {
+                        accent: "#f6e29c",
+                        secondary: "#d4af37",
+                        glow: "rgba(212, 175, 55, 0.28)",
+                        bg: "rgba(42, 10, 17, 0.78)"
+                    },
+                    notes: [
+                        [392.0, 0.55, 196.0], [440.0, 0.25, 0], [392.0, 0.45, 0], [329.63, 0.95, 164.81],
+                        [392.0, 0.55, 196.0], [440.0, 0.25, 0], [392.0, 0.45, 0], [329.63, 0.95, 164.81],
+                        [587.33, 0.7, 293.66], [587.33, 0.4, 0], [493.88, 0.95, 246.94],
+                        [523.25, 0.7, 261.63], [523.25, 0.4, 0], [392.0, 0.95, 196.0],
+                        [440.0, 0.7, 220.0], [440.0, 0.4, 0], [523.25, 0.55, 261.63], [493.88, 0.25, 0], [440.0, 0.45, 0],
+                        [392.0, 0.55, 196.0], [440.0, 0.25, 0], [392.0, 0.45, 0], [329.63, 0.95, 164.81]
+                    ]
+                },
+                {
+                    name: "Merry Christmas",
+                    oliveBlend: 0.85,
+                    colors: {
+                        accent: "#d5e8b8",
+                        secondary: "#9ab86d",
+                        glow: "rgba(130, 168, 82, 0.28)",
+                        bg: "rgba(25, 36, 17, 0.78)"
+                    },
+                    notes: [
+                        [261.63, 0.35, 130.81], [349.23, 0.35, 174.61], [349.23, 0.2, 0], [392.0, 0.2, 0], [349.23, 0.2, 0], [329.63, 0.2, 0],
+                        [293.66, 0.35, 146.83], [293.66, 0.35, 0], [293.66, 0.35, 0], [392.0, 0.35, 196.0], [392.0, 0.2, 0], [440.0, 0.2, 0],
+                        [392.0, 0.2, 0], [349.23, 0.2, 0], [329.63, 0.35, 164.81], [261.63, 0.35, 130.81], [261.63, 0.35, 0],
+                        [440.0, 0.35, 220.0], [440.0, 0.2, 0], [493.88, 0.2, 0], [440.0, 0.2, 0], [392.0, 0.2, 0],
+                        [349.23, 0.35, 174.61], [293.66, 0.35, 146.83], [261.63, 0.2, 0], [261.63, 0.2, 0],
+                        [293.66, 0.35, 146.83], [392.0, 0.35, 196.0], [329.63, 0.35, 164.81], [349.23, 0.75, 174.61]
+                    ]
+                },
+                {
+                    name: "Jingle Bells",
+                    oliveBlend: 0.25,
+                    colors: {
+                        accent: "#f7c6c7",
+                        secondary: "#d4af37",
+                        glow: "rgba(184, 58, 72, 0.3)",
+                        bg: "rgba(48, 11, 19, 0.78)"
+                    },
+                    notes: [
+                        [329.63, 0.26, 164.81], [329.63, 0.26, 0], [329.63, 0.52, 164.81],
+                        [329.63, 0.26, 164.81], [329.63, 0.26, 0], [329.63, 0.52, 164.81],
+                        [329.63, 0.26, 164.81], [392.0, 0.26, 196.0], [261.63, 0.36, 130.81], [293.66, 0.22, 0], [329.63, 0.8, 164.81],
+                        [349.23, 0.26, 174.61], [349.23, 0.26, 0], [349.23, 0.36, 174.61], [349.23, 0.22, 0],
+                        [349.23, 0.26, 174.61], [329.63, 0.26, 164.81], [329.63, 0.26, 0], [329.63, 0.2, 0],
+                        [329.63, 0.26, 164.81], [293.66, 0.26, 146.83], [293.66, 0.26, 0], [329.63, 0.26, 164.81], [293.66, 0.48, 146.83], [392.0, 0.55, 196.0]
+                    ]
+                },
+                {
+                    name: "Deck the Halls",
+                    oliveBlend: 0.72,
+                    colors: {
+                        accent: "#f5df96",
+                        secondary: "#8fa864",
+                        glow: "rgba(166, 152, 68, 0.28)",
+                        bg: "rgba(32, 34, 16, 0.78)"
+                    },
+                    notes: [
+                        [392.0, 0.42, 196.0], [349.23, 0.22, 0], [329.63, 0.32, 164.81], [293.66, 0.32, 0],
+                        [261.63, 0.32, 130.81], [293.66, 0.32, 0], [329.63, 0.32, 164.81], [261.63, 0.32, 0],
+                        [293.66, 0.2, 146.83], [329.63, 0.2, 0], [349.23, 0.2, 0], [293.66, 0.2, 0],
+                        [329.63, 0.42, 164.81], [293.66, 0.22, 0], [261.63, 0.32, 130.81], [246.94, 0.32, 0], [261.63, 0.65, 130.81]
+                    ]
+                },
+                {
+                    name: "Carol of the Bells",
+                    oliveBlend: 0.45,
+                    colors: {
+                        accent: "#f6e29c",
+                        secondary: "#c5a044",
+                        glow: "rgba(180, 148, 60, 0.28)",
+                        bg: "rgba(36, 20, 15, 0.78)"
+                    },
+                    notes: [
+                        [493.88, 0.3, 246.94], [440.0, 0.16, 0], [493.88, 0.16, 0], [392.0, 0.3, 196.0],
+                        [493.88, 0.3, 246.94], [440.0, 0.16, 0], [493.88, 0.16, 0], [392.0, 0.3, 196.0],
+                        [493.88, 0.3, 246.94], [440.0, 0.16, 0], [493.88, 0.16, 0], [392.0, 0.3, 196.0],
+                        [587.33, 0.3, 293.66], [523.25, 0.16, 0], [587.33, 0.16, 0], [493.88, 0.45, 246.94]
+                    ]
+                },
+                {
+                    name: "Auld Lang Syne",
+                    oliveBlend: 0.92,
+                    colors: {
+                        accent: "#e2ecc8",
+                        secondary: "#d4af37",
+                        glow: "rgba(122, 154, 78, 0.28)",
+                        bg: "rgba(22, 33, 15, 0.78)"
+                    },
+                    notes: [
+                        [261.63, 0.42, 130.81], [349.23, 0.6, 174.61], [349.23, 0.25, 0], [349.23, 0.42, 174.61], [440.0, 0.42, 220.0],
+                        [392.0, 0.6, 196.0], [349.23, 0.25, 0], [392.0, 0.42, 196.0], [440.0, 0.42, 220.0],
+                        [349.23, 0.6, 174.61], [349.23, 0.25, 0], [440.0, 0.42, 220.0], [523.25, 0.42, 261.63], [587.33, 0.85, 293.66]
+                    ]
+                }
+            ];
+        }
+
+        ensureContext() {
+            if (!this.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AudioCtx();
+            }
+            if (this.ctx.state === "suspended") {
+                this.ctx.resume();
+            }
+        }
+
+        gentleTouchFeedback() {
+            try {
+                if (navigator.vibrate) navigator.vibrate(10);
+            } catch (e) {}
+        }
+
+        playWaxBreakSound() {
+            try {
+                this.ensureContext();
+                if (navigator.vibrate) navigator.vibrate([22, 28, 40]);
+                const notes = [392.0, 493.88, 587.33, 783.99, 987.77];
+                notes.forEach((f, i) => {
+                    setTimeout(() => this.playTone(f, 0.42, 0), i * 65);
+                });
+            } catch (e) {}
+        }
+
+        playCelebrationChime() {
+            try {
+                this.ensureContext();
+                if (navigator.vibrate) navigator.vibrate([25, 35, 55]);
+                const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+                chord.forEach((f, idx) => {
+                    setTimeout(() => this.playTone(f, 0.7, 0), idx * 95);
+                });
+            } catch (e) {}
+        }
+
+        applySmoothEnergyTheme() {
+            const current = this.melodies[this.melodyIndex];
+            const c = current.colors;
+            const root = document.documentElement.style;
+            root.setProperty("--energy-accent", c.accent);
+            root.setProperty("--energy-secondary", c.secondary);
+            root.setProperty("--energy-glow", c.glow);
+            root.setProperty("--energy-bg", c.bg);
+            bgOliveLayer.style.opacity = String(current.oliveBlend);
+        }
+
+        playTone(freq, duration, bassFreq = 0) {
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+
+            const osc1 = this.ctx.createOscillator();
+            const osc2 = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc1.type = "sine";
+            osc2.type = "triangle";
+            osc1.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            const subGain = this.ctx.createGain();
+            subGain.gain.setValueAtTime(0.036, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.45);
+
+            osc1.connect(gain);
+            osc2.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration + 0.5);
+            osc2.stop(now + duration + 0.5);
+
+            if (bassFreq > 0) {
+                const bassOsc = this.ctx.createOscillator();
+                const bassGain = this.ctx.createGain();
+                bassOsc.type = "sine";
+                bassOsc.frequency.setValueAtTime(bassFreq, now);
+                bassGain.gain.setValueAtTime(0.0001, now);
+                bassGain.gain.exponentialRampToValueAtTime(0.055, now + 0.05);
+                bassGain.gain.exponentialRampToValueAtTime(0.0005, now + duration + 0.55);
+                bassOsc.connect(bassGain);
+                bassGain.connect(this.ctx.destination);
+                bassOsc.start(now);
+                bassOsc.stop(now + duration + 0.6);
+            }
+        }
+
+        scheduleNext() {
+            if (!this.isPlaying) return;
+            const currentMelody = this.melodies[this.melodyIndex];
+            const [freq, dur, bass] = currentMelody.notes[this.noteIndex];
+            this.playTone(freq, dur, bass);
+            this.noteIndex = (this.noteIndex + 1) % currentMelody.notes.length;
+            this.timer = setTimeout(() => this.scheduleNext(), dur * 1000 + 65);
+        }
+
+        start() {
+            try {
+                this.ensureContext();
+                this.applySmoothEnergyTheme();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+                this.scheduleNext();
+                this.updateUI();
+            } catch (e) {}
+        }
+
+        stop() {
+            this.isPlaying = false;
+            if (this.timer) clearTimeout(this.timer);
+            this.updateUI();
+        }
+
+        toggle() {
+            this.gentleTouchFeedback();
+            if (this.isPlaying) this.stop();
+            else this.start();
+        }
+
+        nextMelody() {
+            this.gentleTouchFeedback();
+            this.melodyIndex = (this.melodyIndex + 1) % this.melodies.length;
+            this.noteIndex = 0;
+            document.getElementById("melodyName").textContent = this.melodies[this.melodyIndex].name;
+            this.applySmoothEnergyTheme();
+            if (this.isPlaying) {
+                clearTimeout(this.timer);
+                this.scheduleNext();
+            } else {
+                this.start();
+            }
+        }
+
+        updateUI() {
+            const eq = document.getElementById("equalizerBars");
+            const txt = document.getElementById("audioStatusText");
+            if (this.isPlaying) {
+                eq.classList.add("playing");
+                txt.textContent = "Παίζει";
+            } else {
+                eq.classList.remove("playing");
+                txt.textContent = "Μουσική";
+            }
+        }
+    }
+
+    const audioEngine = new ChristmasAudioEngine();
+
+    /**
+     * =========================================================================
+     * MULTI-LAYER REAL SNOWFALL & GOLDEN BOKEH ENGINE (BACK + FRONT CRYSTALS)
+     * =========================================================================
+     */
+    const backCanvas = document.getElementById("snowCanvasBack");
+    const frontCanvas = document.getElementById("snowCanvasFront");
+    const bCtx = backCanvas.getContext("2d");
+    const fCtx = frontCanvas.getContext("2d");
+
+    let backFlakes = [];
+    let frontFlakes = [];
+    let blizzardMode = false;
+
+    function resizeSnow() {
+        backCanvas.width = window.innerWidth;
+        backCanvas.height = window.innerHeight;
+        frontCanvas.width = window.innerWidth;
+        frontCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+
+    function createFlake(w, h, isFront) {
+        return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: isFront ? Math.random() * 5.2 + 3.4 : Math.random() * 4.4 + 1.5,
+            speedY: isFront ? Math.random() * 1.35 + 0.75 : Math.random() * 0.95 + 0.4,
+            speedX: (Math.random() - 0.5) * 0.6,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.024,
+            isCrystal: isFront ? true : Math.random() < 0.45,
+            isGold: !isFront && Math.random() < 0.28,
+            alpha: isFront ? Math.random() * 0.34 + 0.2 : Math.random() * 0.62 + 0.24
+        };
+    }
+
+    function initSnowLayers(multiplier = 1) {
+        const isMobile = window.innerWidth < 600;
+        const backCount = Math.round((isMobile ? 65 : 95) * multiplier);
+        const frontCount = Math.round((isMobile ? 14 : 22) * multiplier);
+
+        backFlakes = Array.from({ length: backCount }, () =>
+            createFlake(backCanvas.width, backCanvas.height, false)
+        );
+        frontFlakes = Array.from({ length: frontCount }, () =>
+            createFlake(frontCanvas.width, frontCanvas.height, true)
+        );
+    }
+    initSnowLayers(1);
+
+    function triggerBlizzardCelebration() {
+        blizzardMode = true;
+        initSnowLayers(2.1);
+        setTimeout(() => {
+            blizzardMode = false;
+            initSnowLayers(1);
+        }, 6500);
+    }
+
+    function drawCrystalSnowflake(ctx, x, y, radius, angle, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = `rgba(255, 252, 245, ${alpha})`;
+        ctx.lineWidth = Math.max(1, radius * 0.18);
+        ctx.lineCap = "round";
+
+        for (let i = 0; i < 6; i++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -radius);
+            ctx.moveTo(0, -radius * 0.58);
+            ctx.lineTo(-radius * 0.28, -radius * 0.78);
+            ctx.moveTo(0, -radius * 0.58);
+            ctx.lineTo(radius * 0.28, -radius * 0.78);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    function renderFlakeList(ctx, list, w, h, speedMult) {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of list) {
+            p.y += p.speedY * speedMult;
+            p.x += p.speedX * speedMult + Math.sin(p.y * 0.012) * 0.35;
+            p.angle += p.spin * speedMult;
+
+            if (p.y > h + 14) {
+                p.y = -14;
+                p.x = Math.random() * w;
+            }
+            if (p.x > w + 14) p.x = -14;
+            if (p.x < -14) p.x = w + 14;
+
+            if (p.isCrystal) {
+                drawCrystalSnowflake(ctx, p.x, p.y, p.r, p.angle, p.alpha);
+            } else {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.isGold
+                    ? `rgba(246, 226, 156, ${p.alpha})`
+                    : `rgba(255, 250, 245, ${p.alpha})`;
+                ctx.fill();
+            }
+        }
+    }
+
+    function animateSnow() {
+        const speedMult = blizzardMode ? 2.3 : 1;
+        renderFlakeList(bCtx, backFlakes, backCanvas.width, backCanvas.height, speedMult);
+        renderFlakeList(fCtx, frontFlakes, frontCanvas.width, frontCanvas.height, speedMult);
+        requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+
+    /**
+     * =========================================================================
+     * STATE MANAGEMENT, COUNTDOWN, EMAILJS & VIP PASS GENERATION
+     * =========================================================================
+     */
+    const STORAGE_KEY = "christmas_lunch_vip_pass_v5";
+    let guestState = {
+        fullName: "",
+        firstName: "",
+        vocative: "",
+        isMale: false,
+        vipTitle: "",
+        email: "",
+        vipCode: ""
+    };
+
+    function showToast(message) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function generateVipCode() {
+        const num = Math.floor(1000 + Math.random() * 9000);
+        return `VIP-XMAS-${num}`;
+    }
+
+    function getTargetEventDate() {
+        if (APP_CONFIG.eventDateISO && APP_CONFIG.eventDateISO !== "AUTO_NEXT_SUNDAY") {
+            return new Date(APP_CONFIG.eventDateISO);
+        }
+        const now = new Date();
+        const day = now.getDay();
+        let daysUntilSunday = (7 - day) % 7;
+        const candidate = new Date(now);
+        candidate.setDate(now.getDate() + daysUntilSunday);
+        candidate.setHours(16, 0, 0, 0);
+        if (candidate <= now) {
+            candidate.setDate(candidate.getDate() + 7);
+        }
+        return candidate;
+    }
+
+    const targetDate = getTargetEventDate();
+
+    function updateCountdown() {
+        const now = new Date();
+        const diff = Math.max(0, targetDate - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function switchStage(hideId, showId) {
+        const hideEl = document.getElementById(hideId);
+        const showEl = document.getElementById(showId);
+        hideEl.classList.add("hidden-stage");
+        showEl.classList.remove("hidden-stage");
+        showEl.classList.add("fade-in-up");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderInvitationStage() {
+        document.getElementById("vipRoleBadge").textContent = `★ ${guestState.vipTitle}`;
+        document.getElementById("personalizedGreeting").textContent = `Σε περιμένω, ${guestState.vocative}!`;
+        switchStage("stageEnvelope", "stageInvitation");
+    }
+
+    function renderConfirmedStage() {
+        document.getElementById("ticketGuestName").textContent = guestState.fullName;
+        document.getElementById("ticketGuestRole").textContent = guestState.vipTitle;
+        document.getElementById("ticketVipCode").textContent = guestState.vipCode;
+        document.getElementById("emailSentNote").textContent = guestState.email
+            ? `✓ Η VIP πρόσκληση στάλθηκε στο: ${guestState.email}`
+            : `✓ Το VIP πάσο σου είναι έτοιμο`;
+
+        document.getElementById("stageEnvelope").classList.add("hidden-stage");
+        document.getElementById("stageInvitation").classList.add("hidden-stage");
+        const confirmedEl = document.getElementById("stageConfirmed");
+        confirmedEl.classList.remove("hidden-stage");
+        confirmedEl.classList.add("fade-in-up");
+    }
+
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.fullName && parsed.vipCode) {
+                guestState = parsed;
+                renderConfirmedStage();
+            }
+        }
+    } catch (e) {}
+
+    // Audio Controls
+    document.getElementById("audioToggleBtn").addEventListener("click", () => audioEngine.toggle());
+    document.getElementById("melodySwitchBtn").addEventListener("click", () => audioEngine.nextMelody());
+
+    // Stage 1 -> Stage 2 (Wax Seal Break)
+    function handleOpenSeal() {
+        const input = document.getElementById("guestNameInput");
+        const err = document.getElementById("nameError");
+        const val = input.value.trim();
+
+        if (val.length < 2) {
+            audioEngine.gentleTouchFeedback();
+            err.textContent = "Παρακαλώ γράψε το όνομά σου για να συνεχίσεις.";
+            input.focus();
+            return;
+        }
+
+        err.textContent = "";
+        const analyzed = analyzeGreekName(val);
+        guestState = {
+            ...guestState,
+            ...analyzed,
+            vipCode: guestState.vipCode || generateVipCode()
+        };
+
+        const sealBtn = document.getElementById("openSealBtn");
+        sealBtn.classList.add("breaking");
+        audioEngine.playWaxBreakSound();
+        setTimeout(() => audioEngine.start(), 380);
+
+        setTimeout(() => {
+            sealBtn.classList.remove("breaking");
+            renderInvitationStage();
+        }, 520);
+    }
+
+    document.getElementById("openSealBtn").addEventListener("click", handleOpenSeal);
+    document.getElementById("guestNameInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            handleOpenSeal();
+        }
+    });
+
+    // RSVP Modal Controls
+    const rsvpModal = document.getElementById("rsvpModal");
+    document.getElementById("openRsvpModalBtn").addEventListener("click", () => {
+        audioEngine.gentleTouchFeedback();
+        rsvpModal.classList.add("open");
+        setTimeout(() => document.getElementById("guestEmailInput").focus(), 200);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+        audioEngine.gentleTouchFeedback();
+        rsvpModal.classList.remove("open");
+    });
+
+    rsvpModal.addEventListener("click", (e) => {
+        if (e.target === rsvpModal) {
+            audioEngine.gentleTouchFeedback();
+            rsvpModal.classList.remove("open");
+        }
+    });
+
+    // EmailJS Submit & VIP Confirmation
+    document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        audioEngine.gentleTouchFeedback();
+        const emailInput = document.getElementById("guestEmailInput");
+        const emailErr = document.getElementById("emailError");
+        const submitBtn = document.getElementById("confirmEmailSubmitBtn");
+        const emailVal = emailInput.value.trim();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailVal)) {
+            emailErr.textContent = "Παρακαλώ συμπλήρωσε ένα έγκυρο email.";
+            emailInput.focus();
+            return;
+        }
+
+        emailErr.textContent = "";
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = "<span>⏳ Αποστολή VIP Πρόσκλησης...</span>";
+
+        guestState.email = emailVal;
+        if (!guestState.vipCode) guestState.vipCode = generateVipCode();
+
+        try {
+            await emailjs.send(
+                APP_CONFIG.emailjsServiceId,
+                APP_CONFIG.emailjsTemplateId,
+                {
+                    to_name: guestState.fullName,
+                    name: guestState.fullName,
+                    to_email: guestState.email,
+                    email: guestState.email,
+                    vip_code: guestState.vipCode,
+                    vip_title: guestState.vipTitle
+                }
+            );
+            showToast("✨ Το VIP email στάλθηκε επιτυχώς!");
+        } catch (err) {
+            console.error("EmailJS Error:", err);
+            showToast("✨ Το VIP πάσο σου εκδόθηκε!");
+        }
+
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(guestState));
+        } catch (err) {}
+
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = "<span>🥂 Επιβεβαίωση & Αποστολή VIP</span>";
+        rsvpModal.classList.remove("open");
+
+        audioEngine.playCelebrationChime();
+        triggerBlizzardCelebration();
+        renderConfirmedStage();
+    });
+
+    /**
+     * =========================================================================
+     * ΔΗΜΙΟΥΡΓΙΑ & ΛΗΨΗ HIGH-RES VIP ΠΡΟΣΚΛΗΣΗΣ (PNG 1080x1920 STORY READY)
+     * =========================================================================
+     */
+    document.getElementById("downloadVipPngBtn").addEventListener("click", () => {
+        audioEngine.gentleTouchFeedback();
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext("2d");
+
+        const bg = ctx.createRadialGradient(540, 420, 80, 540, 960, 1200);
+        bg.addColorStop(0, "#3a0a13");
+        bg.addColorStop(0.55, "#21050a");
+        bg.addColorStop(1, "#0f0204");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        for (let i = 0; i < 95; i++) {
+            ctx.beginPath();
+            ctx.arc(Math.random() * 1080, Math.random() * 1920, Math.random() * 4 + 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = i % 3 === 0 ? "rgba(245, 223, 150, 0.35)" : "rgba(255, 255, 255, 0.24)";
+            ctx.fill();
+        }
+
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(64, 64, 952, 1792);
+
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(86, 86, 908, 1748);
+
+        ctx.textAlign = "center";
+
+        ctx.fillStyle = "#d4af37";
+        ctx.font = "700 26px Manrope, sans-serif";
+        ctx.fillText("ΕΠΙΣΗΜΟ VIP PASS • 2026", 540, 230);
+
+        ctx.fillStyle = "#f5df96";
+        ctx.font = "italic 700 94px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText("Christmas Lunch", 540, 345);
+
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(320, 405);
+        ctx.lineTo(760, 405);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(212, 175, 55, 0.14)";
+        ctx.fillRect(260, 465, 560, 74);
+        ctx.strokeStyle = "#d4af37";
+        ctx.strokeRect(260, 465, 560, 74);
+        ctx.fillStyle = "#f5df96";
+        ctx.font = "700 24px Manrope, sans-serif";
+        ctx.fillText("✓ VIP ΣΗΜΑ ΕΙΣΟΔΟΥ • ΕΠΙΒΕΒΑΙΩΜΕΝΟ", 540, 511);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 74px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText(guestState.fullName, 540, 690);
+
+        ctx.fillStyle = "#d4af37";
+        ctx.font = "700 28px Manrope, sans-serif";
+        ctx.fillText(guestState.vipTitle.toUpperCase(), 540, 750);
+
+        ctx.fillStyle = "rgba(15, 2, 4, 0.72)";
+        ctx.fillRect(140, 840, 800, 560);
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.5)";
+        ctx.strokeRect(140, 840, 800, 560);
+
+        const rows = [
+            ["ΗΜΕΡΑ & ΩΡΑ", "Κυριακή • 4:00 μ.μ. (16:00)"],
+            ["ΤΟΠΟΘΕΣΙΑ", "Δελφών 104, Θεσσαλονίκη"],
+            ["DRESS CODE", "Christmas Formal"],
+            ["ΚΩΔΙΚΟΣ VIP", guestState.vipCode]
+        ];
+
+        rows.forEach(([label, val], idx) => {
+            const y = 945 + idx * 125;
+            ctx.fillStyle = "#d4af37";
+            ctx.font = "700 22px Manrope, sans-serif";
+            ctx.fillText(label, 540, y);
+
+            ctx.fillStyle = "#faf3e6";
+            ctx.font = "600 36px Manrope, sans-serif";
+            ctx.fillText(val, 540, y + 46);
+        });
+
+        ctx.fillStyle = "#d8c7a8";
+        ctx.font = "italic 34px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText("Σε περιμένω για ένα αξέχαστο χριστουγεννιάτικο γεύμα!", 540, 1560);
+
+        const link = document.createElement("a");
+        link.download = `VIP-Christmas-Lunch-${guestState.firstName}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("📥 Η VIP κάρτα PNG αποθηκεύτηκε!");
+    });
+
+    /**
+     * =========================================================================
+     * ΛΗΨΗ ΑΡΧΕΙΟΥ ΗΜΕΡΟΛΟΓΙΟΥ (.ICS) & ΚΟΙΝΟΠΟΙΗΣΗ
+     * =========================================================================
+     */
+    document.getElementById("downloadIcsBtn").addEventListener("click", () => {
+        audioEngine.gentleTouchFeedback();
+        const pad = (n) => String(n).padStart(2, "0");
+        const start = targetDate;
+        const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
+        const fmt = (d) =>
+            `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+
+        const icsContent = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Christmas Lunch VIP//EL",
+            "BEGIN:VEVENT",
+            `UID:${guestState.vipCode}@christmaslunch`,
+            `DTSTAMP:${fmt(new Date())}`,
+            `DTSTART:${fmt(start)}`,
+            `DTEND:${fmt(end)}`,
+            "SUMMARY:Christmas Lunch (VIP Πρόσκληση)",
+            "LOCATION:Δελφών 104, Θεσσαλονίκη",
+            `DESCRIPTION:VIP Καλεσμένος/η: ${guestState.fullName} | Κωδικός: ${guestState.vipCode} | Dress Code: Christmas Formal`,
+            "END:VEVENT",
+            "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Christmas-Lunch-VIP.ics";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("📅 Προστέθηκε στο αρχείο ημερολογίου!");
+    });
+
+    document.getElementById("shareInviteBtn").addEventListener("click", async () => {
+        audioEngine.gentleTouchFeedback();
+        const shareData = {
+            title: "Christmas Lunch • VIP Πρόσκληση",
+            text: `Επιβεβαίωσα τη θέση μου (${guestState.vipCode}) για το Christmas Lunch την Κυριακή στις 16:00 στη Δελφών 104!`,
+            url: window.location.href
+        };
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (e) {}
+        } else {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                showToast("🔗 Ο σύνδεσμος αντιγράφηκε!");
+            } catch (e) {
+                showToast("Αντίγραψε το link από τη γραμμή διευθύνσεων");
+            }
+        }
+    });
+
+    document.getElementById("resetPassBtn").addEventListener("click", () => {
+        audioEngine.gentleTouchFeedback();
+        localStorage.removeItem(STORAGE_KEY);
+        guestState = { fullName: "", firstName: "", vocative: "", isMale: false, vipTitle: "", email: "", vipCode: "" };
+        document.getElementById("guestNameInput").value = "";
+        document.getElementById("guestEmailInput").value = "";
+        switchStage("stageConfirmed", "stageEnvelope");
+    });
+</script>
+</body>
+</html>
